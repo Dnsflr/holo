@@ -1,0 +1,7 @@
+# Opcje programu Holo – wpisz je tutaj, po kilka w linii. Linie z # są pomijane.
+# Pełna lista: ~/holo/.venv/bin/python -m holo --help
+#
+# Odbicie pod plexi: ustal je klawiszem c (kalibracja), potem dopisz np. --flip-v
+#
+# Rozdzielczość liczonej klatki – 360 jest dobra dla Raspberry Pi 4:
+--render-height 360

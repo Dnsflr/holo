@@ -53,23 +53,17 @@ python3 -m venv .venv
 
 ## Uruchomienie na Raspberry Pi
 
-```bash
-sudo apt update
-sudo apt install -y git python3-pygame python3-numpy
-git clone https://github.com/Dnsflr/holo.git
-cd holo
-python3 -m holo --calibrate
-```
+Pełna instrukcja krok po kroku (od pustej karty SD do autostartu): **[docs/raspberry-pi.md](docs/raspberry-pi.md)**.
 
-Na ekranie kalibracji wciskaj `h` / `v`, aż napisy w odbiciu na plexi będą czytelne.
-Program pokaże opcje, z którymi trzeba go potem uruchamiać (np. `--flip-v`).
-
-Jakość dopasowuje się sama. Jeśli mimo to animacja jest za wolna (sprawdź klawiszem `f`),
-zmniejsz rozdzielczość liczonej klatki – patrz sekcja „Wydajność”:
+W skrócie, na Raspberry Pi OS (64-bit) z pulpitem:
 
 ```bash
-python3 -m holo --flip-v --render-height 360
+bash <(curl -fsSL https://raw.githubusercontent.com/Dnsflr/holo/main/tools/pi/install.sh)
+sudo reboot
 ```
+
+Holo startuje samo po włączeniu Pi. Opcje (np. odbicie pod plexi `--flip-v`) wpisuje się
+w pliku `~/.config/holo/options`, a kalibrację odbicia włącza klawisz `c`.
 
 ## Opcje
 

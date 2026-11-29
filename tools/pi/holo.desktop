@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Holo
+Comment=Holograficzna Droga Mleczna
+Exec=@HOLO_DIR@/tools/pi/holo-start.sh
+Terminal=false
+X-GNOME-Autostart-enabled=true
