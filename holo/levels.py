@@ -44,7 +44,7 @@ class Level:
     view_radius = 1.0
     home_tilt = 50.0
     home_zoom = 1.0
-    tilt_range = (-80.0, 85.0)  # zakres pochylania myszą [stopnie]
+    tilt_range: tuple[float, float] | None = None  # zakres pochylania myszą [stopnie]; None = pełne 360°
     sprite_scale = 0.04  # rozmiar sprite'a jako ułamek krótszego boku ekranu
 
     def __init__(self, catalog: list[CelestialObject]):
@@ -101,7 +101,6 @@ class GalaxyLevel(Level):
     title = "Droga Mleczna"
     view_radius = 16.0  # kpc
     home_tilt = 52.0
-    tilt_range = (10.0, 90.0)  # galaktykę oglądamy od góry lub ukośnie, nie od spodu
     sprite_scale = 0.035
 
     def __init__(self, catalog, cfg, rng: np.random.Generator):

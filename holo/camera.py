@@ -17,12 +17,15 @@ AUTO_RESUME_S = 8.0   # po ilu sekundach od interakcji wraca automatyczny obrót
 
 class Camera:
     def __init__(self, view_radius: float, tilt_deg: float = 50.0, yaw: float = 0.0,
-                 tilt_range: tuple[float, float] = (-80.0, 85.0)):
+                 tilt_range: tuple[float, float] | None = (-80.0, 85.0)):
         # view_radius: ile jednostek świata mieści się w połowie krótszego boku ekranu przy zoom=1
         self.view_radius = view_radius
         self.target = np.zeros(3)
         self.zoom = 1.0
-        self.tilt_min, self.tilt_max = (math.radians(a) for a in tilt_range)
+        # tilt_range=None: pochylenie bez ograniczeń – pełny obrót 360° (także przez biegun i od spodu).
+        self.free_tilt = tilt_range is None
+        if not self.free_tilt:
+            self.tilt_min, self.tilt_max = (math.radians(a) for a in tilt_range)
         self.tilt = self._clamp_tilt(math.radians(tilt_deg))
         self.yaw = yaw
         self.yaw_speed = 0.02  # powolny automatyczny obrót wokół osi pionowej (rad/s)
@@ -41,7 +44,15 @@ class Camera:
         self.goal_yaw: float | None = None  # opcjonalny docelowy obrót (np. na oświetloną stronę planety)
 
     def _clamp_tilt(self, a: float) -> float:
+        if self.free_tilt:
+            return a
         return min(max(a, self.tilt_min), self.tilt_max)
+
+    def _goal_tilt_for(self, a: float) -> float:
+        """Cel pochylenia; przy pełnym obrocie wybiera najbliższy równoważny kąt (najkrótsza droga)."""
+        if self.free_tilt:
+            return self.tilt + (a - self.tilt + math.pi) % (2 * math.pi) - math.pi
+        return self._clamp_tilt(a)
 
     # ---------------------------------------------------------------- loty
     def fly_to(self, target=None, zoom: float | None = None, tilt_deg: float | None = None,
@@ -53,7 +64,7 @@ class Camera:
         if zoom is not None:
             self.goal_zoom = zoom
         if tilt_deg is not None:
-            self.goal_tilt = self._clamp_tilt(math.radians(tilt_deg))
+            self.goal_tilt = self._goal_tilt_for(math.radians(tilt_deg))
 
     def jump(self) -> None:
         """Natychmiast przenosi kamerę do celu (bez animacji)."""

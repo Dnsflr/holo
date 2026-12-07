@@ -49,3 +49,12 @@ def test_to_camera_zgodne_z_rzutowaniem():
     sx1, sy1, _, _ = cam.project(pts, (800, 600))
     sx2, sy2, _, _ = cam.perspective(cam.to_camera(pts), (800, 600))
     assert np.allclose(sx1, sx2) and np.allclose(sy1, sy2)
+
+
+def test_pelny_obrot_bez_ograniczen():
+    cam = Camera(1.0, tilt_deg=50, tilt_range=None)
+    cam.drag(0, 2 * math.pi / 0.006, 1 / 30)       # przeciągnięcie o pełny obrót
+    assert math.isclose(cam.tilt, math.radians(50) + 2 * math.pi, rel_tol=1e-6)
+    # lot do widoku startowego wybiera najkrótszą drogę, a nie "odkręca" obrót
+    cam.fly_to(tilt_deg=50)
+    assert math.isclose(cam.goal_tilt, cam.tilt, abs_tol=1e-6)

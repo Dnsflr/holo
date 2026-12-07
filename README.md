@@ -29,7 +29,7 @@ wchodzi się do trzech szczegółowych scen 3D.
 
 | Akcja | Działanie |
 |---|---|
-| przeciąganie lewym przyciskiem | obrót (w bok) i pochylenie (góra/dół), z bezwładnością |
+| przeciąganie lewym przyciskiem | obrót w bok i w pionie – pełne 360° (także od spodu), z bezwładnością |
 | kliknięcie obiektu na mapie | wlot do sceny 3D i karta głównego obiektu (z napisami: najpierw karta, drugie kliknięcie = wejście) |
 | kliknięcie obiektu w scenie | przybliżenie i karta z parametrami |
 | klik w pustą przestrzeń | odznaczenie |
