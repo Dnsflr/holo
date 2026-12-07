@@ -86,6 +86,8 @@ komputera. Klawisz `f` pokazuje FPS, czas pracy nad klatką i bieżący stopień
 
 | Opcja | Opis |
 |---|---|
+| `--hd` | **laptop / PC**: obraz w pełnej rozdzielczości ekranu |
+| `--ultra` | **mocny komputer**: pełna rozdzielczość, 2× więcej gwiazd, 60 FPS |
 | `--render-height 540` | wysokość liczonej klatki: 360 (słaby sprzęt), 540, 720 (mocny), 0 = pełna |
 | `--quality auto` | `auto`, `high`, `medium`, `low` |
 | `--fps 30` | limit klatek na sekundę |

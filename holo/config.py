@@ -31,6 +31,15 @@ class Config:
     tilt: float | None = None      # (test) pochylenie kamery w stopniach
 
 
+# Gotowe zestawy ustawień dla mocniejszego komputera (np. laptop na prezentację).
+# Opcje podane wprost (np. --stars 30000) mają pierwszeństwo przed zestawem.
+PRESETS = {
+    "hd": {"render_height": 0},                                  # pełna rozdzielczość ekranu
+    # + 2× więcej gwiazd, 60 FPS i stała najwyższa jakość (auto przy 60 FPS ucinałoby cząstki)
+    "ultra": {"render_height": 0, "stars": 40000, "fps": 60, "quality": "high"},
+}
+
+
 def parse_args(argv: list[str] | None = None) -> Config:
     d = Config()
     p = argparse.ArgumentParser(
@@ -48,6 +57,10 @@ def parse_args(argv: list[str] | None = None) -> Config:
                         "ekranu); karta graficzna powiększa ją na cały ekran")
     p.add_argument("--render-scale", type=float, default=d.render_scale,
                    help="rozdzielczość warstwy gwiazd względem klatki (mniej = szybciej)")
+    p.add_argument("--hd", dest="preset", action="store_const", const="hd",
+                   help="wysoka jakość: obraz w pełnej rozdzielczości ekranu (laptop / PC)")
+    p.add_argument("--ultra", dest="preset", action="store_const", const="ultra",
+                   help="najwyższa jakość: pełna rozdzielczość, 2× więcej gwiazd, 60 FPS (mocny komputer)")
     p.add_argument("--quality", choices=["auto", "high", "medium", "low"], default=d.quality,
                    help="jakość: auto dopasowuje się do szybkości komputera")
     p.add_argument("--speed", type=float, default=d.speed, help="mnożnik prędkości animacji")
@@ -67,4 +80,10 @@ def parse_args(argv: list[str] | None = None) -> Config:
     p.add_argument("--select", default=None, help=argparse.SUPPRESS)
     p.add_argument("--yaw", type=float, default=0.0, help=argparse.SUPPRESS)
     p.add_argument("--tilt", type=float, default=None, help=argparse.SUPPRESS)
-    return Config(**vars(p.parse_args(argv)))
+    p.set_defaults(preset=None)
+    preset = p.parse_known_args(argv)[0].preset
+    if preset:
+        p.set_defaults(**PRESETS[preset])
+    args = vars(p.parse_args(argv))
+    args.pop("preset")
+    return Config(**args)

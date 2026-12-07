@@ -25,3 +25,14 @@ def test_podwojne_przeliczenie_wraca_do_punktu():
         for fv in (False, True):
             p = logical_point((37, 11), SIZE, fh, fv)
             assert logical_point(p, SIZE, fh, fv) == (37, 11)
+
+
+def test_presets():
+    from holo.config import parse_args
+    assert parse_args([]).render_height == 540
+    hd = parse_args(["--hd"])
+    assert hd.render_height == 0 and hd.stars == 20000
+    ultra = parse_args(["--ultra"])
+    assert (ultra.render_height, ultra.stars, ultra.fps) == (0, 40000, 60)
+    # opcja podana wprost wygrywa z zestawem
+    assert parse_args(["--ultra", "--stars", "30000"]).stars == 30000
